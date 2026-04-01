@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@400;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 75%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 75%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 75%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 85%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 65%;
+    --muted-foreground: 0 0% 30%;
+
+    --accent: 0 0% 85%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 85% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 50%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 0%;
+
+    --radius: 0px;
+
+    --win95-light: 0 0% 95%;
+    --win95-dark: 0 0% 40%;
+    --win95-darker: 0 0% 20%;
+    --win95-blue: 220 80% 30%;
+    --win95-blue-fg: 0 0% 100%;
+    --shame-red: 0 70% 45%;
+    --mine-red: 0 85% 55%;
+    --success-green: 120 50% 35%;
+    --teapot-amber: 35 90% 50%;
+
+    --font-system: 'Space Mono', 'Courier New', monospace;
+    --font-display: 'VT323', monospace;
+
+    --sidebar-background: 0 0% 75%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 0 0% 0%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 85%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 50%;
+    --sidebar-ring: 0 0% 0%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-system);
+    image-rendering: pixelated;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Win95 raised border effect */
+.win95-raised {
+  border: 2px solid;
+  border-color: hsl(var(--win95-light)) hsl(var(--win95-dark)) hsl(var(--win95-dark)) hsl(var(--win95-light));
+}
+
+.win95-sunken {
+  border: 2px solid;
+  border-color: hsl(var(--win95-dark)) hsl(var(--win95-light)) hsl(var(--win95-light)) hsl(var(--win95-dark));
+}
+
+.win95-titlebar {
+  background: linear-gradient(90deg, hsl(var(--win95-blue)), hsl(220 60% 50%));
+  color: hsl(var(--win95-blue-fg));
+  font-family: var(--font-display);
+}
+
+/* Screen shake */
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0); }
+  10% { transform: translate(-10px, -5px); }
+  20% { transform: translate(10px, 5px); }
+  30% { transform: translate(-8px, 3px); }
+  40% { transform: translate(8px, -3px); }
+  50% { transform: translate(-5px, 5px); }
+  60% { transform: translate(5px, -5px); }
+  70% { transform: translate(-3px, 3px); }
+  80% { transform: translate(3px, -3px); }
+  90% { transform: translate(-2px, 2px); }
+}
+
+.shake {
+  animation: screen-shake 0.6s ease-in-out;
+}
+
+/* Red flash overlay */
+@keyframes red-flash {
+  0% { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+.red-flash {
+  animation: red-flash 0.8s ease-out forwards;
+}
+
+/* Minesweeper cell styles */
+.mine-cell {
+  width: 24px;
+  height: 24px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mine-cell-1 { color: hsl(220 80% 40%); }
+.mine-cell-2 { color: hsl(120 60% 30%); }
+.mine-cell-3 { color: hsl(0 80% 45%); }
+.mine-cell-4 { color: hsl(240 80% 35%); }
+.mine-cell-5 { color: hsl(0 60% 30%); }
+.mine-cell-6 { color: hsl(180 60% 35%); }
+.mine-cell-7 { color: hsl(0 0% 0%); }
+.mine-cell-8 { color: hsl(0 0% 40%); }
+
+/* Fleeing button */
+@keyframes anxiety-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.anxiety-wobble {
+  animation: anxiety-wobble 0.15s ease-in-out infinite;
+}
+
+/* Teapot bounce */
+@keyframes teapot-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(-5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.teapot-bounce {
+  animation: teapot-bounce 2s ease-in-out infinite;
+}
